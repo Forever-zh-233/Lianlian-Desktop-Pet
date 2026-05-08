@@ -1,4 +1,4 @@
-# 东雪莲QQBot-极致嘴臭
+# 东雪莲QQBot-极致的嘴臭，极致的享受
 
 本项目是一套基于 `Koishi + NapCat + OneBot` 的 QQ 机器人部署仓库，当前采用 `md + sh + js` 共存结构，主要目标是：
 
