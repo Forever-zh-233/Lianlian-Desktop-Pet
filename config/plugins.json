@@ -1,0 +1,20 @@
+{
+  "tts": {
+    "enabled": false
+  },
+  "stt": {
+    "enabled": false
+  },
+  "voice-clone": {
+    "enabled": false
+  },
+  "screen-monitor": {
+    "enabled": false
+  },
+  "bot-bridge": {
+    "enabled": false
+  },
+  "agent": {
+    "enabled": true
+  }
+}

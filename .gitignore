@@ -1,0 +1,14 @@
+node_modules/
+/dist/
+data/
+*.log
+electron_stdout.log
+electron_stderr.log
+launch_test.log
+launch.log
+launch.err.log
+test_stdout.log
+test_stderr.log
+pet.html.v1.bak
+.DS_Store
+.vscode/

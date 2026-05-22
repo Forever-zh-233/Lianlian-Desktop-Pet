@@ -1,0 +1,222 @@
+/* ===== 宠物容器（气泡定位锚点） ===== */
+#pet {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  background: url('../../../lianlian.png') center/contain no-repeat;
+  cursor: grab;
+  transition: transform .15s ease, filter .2s ease;
+  animation: breathe 4s ease-in-out infinite;
+}
+
+#pet:active { cursor: grabbing; }
+#pet.dragging { animation: none; }
+
+/* ===== 状态指示点 ===== */
+#indicator {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #39C5BB;
+  box-shadow: 0 0 6px rgba(57, 197, 187, 0.5);
+  transition: background .3s, box-shadow .3s;
+}
+
+#indicator.thinking {
+  background: #FCD34D;
+  box-shadow: 0 0 8px rgba(252, 211, 77, 0.6);
+}
+
+#indicator.newmsg {
+  background: #F472B6;
+  box-shadow: 0 0 8px rgba(244, 114, 182, 0.6);
+}
+
+#indicator.offline {
+  background: #64748B;
+  box-shadow: none;
+}
+
+#indicator.listening { background: #93C5FD; box-shadow: 0 0 8px rgba(147, 197, 253, .65); }
+#indicator.speaking { background: #5EEAD4; box-shadow: 0 0 8px rgba(94, 234, 212, .65); }
+#indicator.searching { background: #A78BFA; box-shadow: 0 0 8px rgba(167, 139, 250, .65); }
+#indicator.working { background: #F59E0B; box-shadow: 0 0 8px rgba(245, 158, 11, .65); }
+#indicator.sleeping { background: #64748B; box-shadow: 0 0 5px rgba(100, 116, 139, .4); }
+#indicator.error { background: #EF4444; box-shadow: 0 0 8px rgba(239, 68, 68, .65); }
+#indicator.proud { background: #FCD34D; box-shadow: 0 0 10px rgba(252, 211, 77, .8); }
+
+/* ===== 点击穿透模式 ===== */
+.passthrough {
+  outline: 2px dashed rgba(99, 102, 241, 0.4);
+  outline-offset: -4px;
+  opacity: 0.5 !important;
+}
+
+/* ===== 状态动画 ===== */
+.state-thinking {
+  animation: think .6s ease-in-out infinite !important;
+}
+
+.state-newmsg {
+  animation: pulse .8s ease-in-out 3 !important;
+}
+
+.state-offline {
+  filter: grayscale(.8) opacity(.4) !important;
+  animation: breathe 6s ease-in-out infinite !important;
+}
+
+.state-listening { animation: listen 1s ease-in-out infinite !important; }
+.state-speaking { animation: speakPulse .55s ease-in-out infinite !important; }
+.state-searching { animation: searchSpin 1.2s ease-in-out infinite !important; }
+.state-working { animation: workBob .75s ease-in-out infinite !important; }
+.state-sleeping { filter: brightness(.75) saturate(.65); animation: sleepFloat 4.5s ease-in-out infinite !important; }
+.state-error { animation: shake .35s ease 2 !important; filter: hue-rotate(320deg) brightness(1.1); }
+.state-proud { animation: proudGlow 1.1s ease-in-out 2 !important; }
+
+/* ===== 一次性动作 ===== */
+.do-shake { animation: shake .35s ease !important; }
+.do-emphasize { animation: emphasize .35s ease !important; }
+.do-tilt { animation: tilt .4s ease !important; }
+.do-blink { animation: blink .15s ease !important; }
+.do-walk { animation: walk .9s ease !important; }
+.do-sleep { animation: sleepFloat .9s ease !important; }
+.do-surprise { animation: surprise .45s ease !important; }
+.do-proud { animation: proudGlow .7s ease !important; }
+.do-snap { animation: snap .42s ease !important; }
+.do-drop { animation: drop .45s ease !important; }
+
+/* ===== 关键帧动画 ===== */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: .85; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes think {
+  0%, 100% { filter: brightness(1) hue-rotate(0deg); }
+  50% { filter: brightness(1.3) hue-rotate(8deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(57, 197, 187, 0); }
+  40% { box-shadow: 0 0 20px 8px rgba(57, 197, 187, .5); }
+  100% { box-shadow: 0 0 0 0 rgba(57, 197, 187, 0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes emphasize {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+@keyframes tilt {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(8deg); }
+  60% { transform: rotate(-4deg); }
+}
+
+@keyframes blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(.15); }
+}
+
+@keyframes listen {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.08); filter: brightness(1.18); }
+}
+
+@keyframes speakPulse {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.05); }
+}
+
+@keyframes searchSpin {
+  0%, 100% { transform: rotate(0deg) scale(1); filter: hue-rotate(0deg); }
+  50% { transform: rotate(4deg) scale(1.06); filter: hue-rotate(20deg); }
+}
+
+@keyframes workBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes sleepFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); opacity: .82; }
+  50% { transform: translateY(5px) rotate(2deg); opacity: .72; }
+}
+
+@keyframes walk {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25% { transform: translateX(-7px) rotate(-3deg); }
+  50% { transform: translateX(7px) rotate(3deg); }
+  75% { transform: translateX(-3px) rotate(-2deg); }
+}
+
+@keyframes surprise {
+  0% { transform: scale(1); filter: brightness(1); }
+  35% { transform: scale(1.28) rotate(-4deg); filter: brightness(1.35); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes proudGlow {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(252, 211, 77, 0)); }
+  50% { transform: scale(1.13); filter: drop-shadow(0 0 12px rgba(252, 211, 77, .8)); }
+}
+
+@keyframes snap {
+  0% { transform: translateX(0) scale(1); }
+  45% { transform: translateX(10px) scale(.96); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+@keyframes drop {
+  0% { transform: translateY(-4px) scale(1.04); }
+  60% { transform: translateY(6px) scale(.97); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* ===== 聊天气泡 ===== */
+#bubble {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 25, 35, .88);
+  color: #E2E8F0;
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+  border: 1px solid rgba(57, 197, 187, .2);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+  white-space: nowrap;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#bubble.show { opacity: 1; }
+
+#bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: rgba(15, 25, 35, .88);
+}

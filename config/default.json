@@ -1,0 +1,57 @@
+{
+  "window": {
+    "width": 140,
+    "height": 160,
+    "clickThrough": false
+  },
+  "ai": {
+    "provider": "opencode",
+    "model": "deepseek-v4-flash",
+    "replyLength": "medium",
+    "contextEnabled": true,
+    "contextTurns": 10,
+    "memoryEnabled": false,
+    "personaEnabled": true,
+    "currentPersona": "default",
+    "searchEnabled": false,
+    "thinkingEnabled": false,
+    "maintenanceMode": false
+  },
+  "bot": {
+    "autoConnect": true,
+    "host": "127.0.0.1",
+    "port": 9600,
+    "lastImport": null
+  },
+  "tts": {
+    "enabled": false,
+    "autoSpeak": false,
+    "provider": "edge-tts",
+    "voice": "",
+    "style": ""
+  },
+  "screenMonitor": {
+    "enabled": false,
+    "frequency": "off",
+    "timeoutMs": 25000
+  },
+  "behavior": {
+    "bubbleEnabled": true,
+    "walkEnabled": true,
+    "sleepAfterMinutes": 20,
+    "edgeSnap": true,
+    "chatShortcut": "CommandOrControl+Shift+L",
+    "agentShortcut": "CommandOrControl+Shift+A",
+    "assetPack": "default",
+    "assetPackDir": ""
+  },
+  "reminders": {
+    "enabled": true,
+    "pomodoroMinutes": 25,
+    "breakMinutes": 5
+  },
+  "startup": {
+    "autoStart": false,
+    "minimizeToTray": true
+  }
+}

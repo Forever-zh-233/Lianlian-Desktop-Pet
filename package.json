@@ -1,0 +1,37 @@
+{
+  "name": "lianlian-pet",
+  "version": "2.0.0-dev",
+  "description": "莲莲桌宠 - 东雪莲桌面陪伴宠物",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --win --dir",
+    "pack:dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.dongxuelian.pet",
+    "productName": "莲莲桌宠",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "config/**/*",
+      "lianlian.png"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "lianlian.png",
+      "signAndEditExecutable": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^26.8.1"
+  },
+  "dependencies": {
+    "ws": "^8.20.1"
+  }
+}
